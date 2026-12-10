@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+build/
+install/
+log/
+wall_follower/wall_follower/build_info.py

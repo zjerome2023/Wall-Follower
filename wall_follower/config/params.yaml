@@ -1,0 +1,31 @@
+# Write decimals as floats (2.0, not 2): ROS rejects int values for float parameters.
+# Live tuning while running:  ros2 param set /wall_follower kp 1.5
+/**:
+  ros__parameters:
+    wall_side: right               # right -> corners are left turns
+    target_distance: 0.5           # m
+    linear_speed: 0.15             # m/s
+    kp: 2.0
+    kd: 0.4
+    max_angular_speed: 1.0         # rad/s
+    lookahead: 0.3                 # m, projects the distance error ahead to damp oscillation
+
+    ahead_ray_angle_deg: 45.0      # second side ray, rotated toward the front
+    ray_window_deg: 4.0            # median filter half-width for side rays
+    front_window_deg: 10.0         # median filter half-width for the front ray
+    lidar_yaw_offset_deg: 0.0      # SET THIS: scan angle that points at the robot front (use lidar_probe)
+
+    front_turn_distance: 0.55      # m, start a corner turn when the front is closer than this
+    front_clear_distance: 0.9      # m, front must be farther than this to finish a turn
+    wall_angle_tolerance_deg: 10.0 # finish a turn once parallel to the new wall within this
+    min_turn_angle_deg: 45.0       # odometry-measured rotation required before a turn can finish
+    turn_angular_speed: 0.6        # rad/s
+
+    find_wall_distance: 1.0        # m, side wall closer than this -> start following
+    lost_wall_distance: 1.5        # m, side wall farther than this -> search again
+    find_wall_angular_speed: 0.0   # rad/s
+    safety_distance: 0.2           # m, forward motion stops if the front is closer than this
+
+    log_dir: ~/wall_follower_logs
+    run_label: run                 # appears in the CSV file name, e.g. straight_trial3
+    scan_timeout: 0.5              # s, stop if the lidar goes quiet
