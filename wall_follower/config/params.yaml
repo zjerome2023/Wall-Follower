@@ -13,7 +13,7 @@
     ahead_ray_angle_deg: 45.0      # second side ray, rotated toward the front
     ray_window_deg: 4.0            # median filter half-width for side rays
     front_window_deg: 10.0         # median filter half-width for the front ray
-    lidar_yaw_offset_deg: 0.0      # SET THIS: scan angle that points at the robot front (use lidar_probe)
+    lidar_yaw_offset_deg: -90.0    # SET THIS: scan angle that points at the robot front (use lidar_probe)
 
     front_turn_distance: 0.55      # m, start a corner turn when the front is closer than this
     front_clear_distance: 0.9      # m, front must be farther than this to finish a turn
